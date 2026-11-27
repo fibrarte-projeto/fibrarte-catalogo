@@ -117,7 +117,7 @@ export function planCatalog(_c:CanvasRenderingContext2D,pieces:PromotionPiece[],
  return catalogPages(pieces,layout).map(group=>({pieces:group,columns:layout==='compact'?(group.length===1?2:3):2,rows:group.length>(layout==='compact'?3:2)?2:1}));
 }
 export async function renderMaterial(kind:MaterialKind,source:PromotionSource,env:RenderEnvironment,onProgress?:(page:number,total:number)=>void,layout:CatalogLayout='compact'):Promise<PromotionPage[]>{
- if(!/^https:\/\/fibrarte-desenvolvimento\.web\.app\/(?:artesas\/[A-Za-z0-9_-]{1,128})?$/.test(source.url))throw Error('Use um endereço público estável do desenvolvimento.');
+ if(!/^https:\/\/(?:fibrartecatalogo|fibrarte-desenvolvimento)\.web\.app\/(?:artesas\/[A-Za-z0-9_-]{1,128})?$/.test(source.url))throw Error('Use um endereço público autorizado da Fibrarte.');
  await env.fonts();const qrData=await QRCode.toDataURL(source.url,{width:1000,margin:4,errorCorrectionLevel:'M',color:{dark:kind==='plate'?'#000000':'#151A14',light:'#FFFFFF'}}),qr=await env.image(qrData);
  if(kind==='qr'){const canvas=env.canvas();canvas.width=1000;canvas.height=1000;const c=canvas.getContext('2d')!;c.fillStyle='#FFFFFF';c.fillRect(0,0,1000,1000);contain(c,qr,0,0,1000,1000);return[{...encode(canvas),qrRect:{x:0,y:0,width:1000,height:1000},links:[{x:0,y:0,width:1000,height:1000,href:source.url}]}];}
  if(kind==='plate')return [await renderPromotionPlate(source,env,qr)];
