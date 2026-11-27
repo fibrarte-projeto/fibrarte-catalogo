@@ -1,6 +1,6 @@
 # Correção local de sincronização
 
-> Registro histórico das etapas de desenvolvimento. As observações abaixo descrevem o estado na data de cada etapa, não uma configuração atual completa. Para continuidade e responsabilidades atuais, consulte `README.md` e `docs/CONTINUIDADE.md`. A usuária confirmou a passagem da propriedade do Firebase à conta técnica em 27/11/2026.
+> Arquivo histórico, arquivado em 27/11/2026. As observações abaixo descrevem o estado na data de cada etapa, não uma configuração atual completa. Para continuidade e responsabilidades atuais, consulte [README](../../README.md) e [Continuidade](../CONTINUIDADE.md). A usuária confirmou a passagem da propriedade do Firebase à conta técnica em 27/11/2026. Referências antigas a ausência de publicação, bloqueio de escritas e funcionalidades futuras foram superadas; não devem orientar operações atuais.
 
 ## Ambiente Firebase de desenvolvimento — configurado em 19/11/2026
 

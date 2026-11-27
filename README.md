@@ -107,7 +107,9 @@ As configurações `firebase.*.development.json` e `firestore.development.rules`
 
 ## Continuidade
 
-Leia [docs/CONTINUIDADE.md](docs/CONTINUIDADE.md). Não inclua senhas, tokens, contas de serviço, exportações do banco ou arquivos `.env` no GitHub.
+Consulte o [índice da documentação](docs/README.md), o [guia de uso](docs/USO.md) e as [instruções de continuidade](docs/CONTINUIDADE.md). Requisitos e validações de etapas antigas estão separados em `docs/historico/` e não representam pendências atuais. Backup completo e restauração integral permanecem pendentes para avaliação futura.
+
+Não inclua senhas, tokens, contas de serviço, exportações do banco ou arquivos `.env` no GitHub.
 
 ## 📄 Licença
 

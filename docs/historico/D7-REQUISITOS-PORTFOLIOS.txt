@@ -1,3 +1,8 @@
+ARQUIVO HISTÓRICO — NÃO UTILIZAR COMO ESPECIFICAÇÃO ATUAL
+Arquivado em 27/11/2026. As funcionalidades foram implementadas e revisadas em etapas posteriores.
+Em particular: catálogos e portfólios são exportados em PDF; placas em PDF/PNG; QR Code avulso em PNG.
+Consultar ../../README.md, ../USO.md e ../CONTINUIDADE.md para a versão atual.
+
 FIBRARTE — REQUISITOS REGISTRADOS PARA A ETAPA D7
 Registro: 24/11/2026
 Situação: requisitos para implementação futura. Não implementados neste registro.
