@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Fibrarte - Artesanato em Fibra de Bananeira",
+  "short_name": "Fibrarte",
+  "description": "Catálogo de artesanato em fibra da bananeira com fotos e pedidos via WhatsApp",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFBE7",
+  "theme_color": "#3C5C2D",
+  "icons": [
+    {
+      "src": "/fibrarte-symbol.jpeg",
+      "sizes": "1080x1080",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

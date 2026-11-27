@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@theme {
+  --font-mono: "Courier Prime", monospace;
+}
+
+@layer base {
+  :root {
+    --bg-sand: #FFFBE7;
+    --bg-sand-dark: #F4F0DA;
+    --text-earth: #151A14;
+    --accent-green: #3C5C2D;
+    --accent-green-dark: #2D4622;
+    --accent-terracotta: #BD0239;
+    --accent-terracotta-dark: #8C3A1E;
+    --accent-straw: #A29E82;
+  }
+
+  body {
+    background-color: var(--bg-sand);
+    color: var(--text-earth);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Animações de pulso para gravação de áudio e feedback */
+@keyframes pulse-recording {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 16px rgba(220, 38, 38, 0);
+  }
+}
+
+.animate-pulse-recording {
+  animation: pulse-recording 1.5s infinite;
+}
+
+/* Efeito de toque tátil em botões gigantes */
+.tactile-button {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.tactile-button:active {
+  transform: scale(0.97);
+}
+
+/* Otimização de scroll suave em mobile */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+
+.brand-wordmark {
+  width: clamp(7.25rem, 19vw, 9rem);
+  height: auto;
+}
+
+.brand-heading {
+  font-family: "Crimson Pro", Georgia, serif;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.catalog-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #F4F0DA;
+}
+
+.brand-button {
+  min-height: 2.75rem;
+  padding: .55rem 1rem;
+  border: 1px solid #3C5C2D;
+  border-radius: .6rem;
+  background: #3C5C2D;
+  color: #FFFBE7;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.brand-button:hover {
+  background: #2D4622;
+}
+
+.brand-button-outline {
+  background: transparent;
+  color: #3C5C2D;
+}
+
+.brand-button-outline:hover {
+  background: #F4F0DA;
+}
+
+.brand-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.brand-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .6rem .75rem;
+  border: 1px solid #A29E82;
+  border-radius: .6rem;
+  background: #FFFBE7;
+  font-size: 1rem;
+}
+
+.brand-input.pl-10 {
+  padding-left: 2.5rem;
+}
+
+:where(button, input, textarea, summary):focus-visible {
+  outline: 2px solid #3C5C2D;
+  outline-offset: 3px;
+}
+
+
+/* Login em página própria. Ilustração original, sem recursos remotos. */
+.admin-login-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(24px, 5vh, 64px) 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #183d2e url('./assets/admin-login-background.png') center / cover;
+}
+.admin-login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 38px 38px 28px;
+  border: 1px solid #e8e7d9;
+  border-radius: 14px;
+  background: #fffdf3;
+  box-shadow: 0 18px 70px #071e1a35;
+  text-align: center;
+}
+.admin-login-logo { display: block; width: 174px; max-width: 100%; height: auto; margin: 0 auto; }
+.admin-login-eyebrow { margin-top: 20px; color: #68705f; font-size: 11px; letter-spacing: .1em; line-height: 1.5; }
+.admin-login-title { margin: 26px 0 10px; font-family: 'Crimson Pro', Georgia, serif; font-size: 32px; font-weight: 700; line-height: 1.12; color: #203e2d; }
+.admin-login-intro { color: #59604f; font-size: 14px; line-height: 1.6; margin-bottom: 27px; }
+.admin-login-form { display: grid; gap: 20px; text-align: left; }
+.admin-login-form label { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 600; color: #333f30; }
+.admin-login-form input {
+  display: block; width: 100%; min-width: 0; min-height: 50px;
+  padding: 12px 14px; border: 1px solid #869179; border-radius: 6px;
+  background: #fffef9; color: #182619; font-size: 16px; line-height: 1.5;
+}
+.admin-login-form input::placeholder { color: #6b735f; }
+.admin-login-form input:focus { border-color: #3c5c2d; }
+.admin-login-form input:disabled { opacity: .65; }
+.admin-password-field { position: relative; }
+.admin-password-field input { padding-right: 52px; }
+.admin-password-toggle { position: absolute; top: 0; right: 0; display: grid; place-items: center; min-width: 50px; min-height: 50px; color: #59654e; border-radius: 6px; cursor: pointer; }
+.admin-login-submit { width: 100%; min-height: 50px; margin-top: 3px; padding: 12px 18px; background: #294a32; color: #fffdf3; border: 1px solid #294a32; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; }
+.admin-login-submit:hover { background: #203d29; }
+.admin-login-submit:disabled { cursor: wait; opacity: .65; }
+.admin-login-text-button { min-height: 44px; padding: 8px; color: #3c5c2d; text-align: center; text-decoration: underline; text-underline-offset: 4px; font-size: 14px; cursor: pointer; }
+.admin-login-text-button:disabled { cursor: wait; opacity: .65; }
+.admin-login-return { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 17px; padding-top: 17px; border-top: 1px solid #e1e2d4; color: #59604f; font-size: 13px; text-decoration: none; }
+.admin-login-return:hover { color: #203e2d; text-decoration: underline; }
+.admin-login-feedback { margin: 0 0 16px; padding: 12px; background: #eef2e7; border-radius: 6px; font-size: 14px; line-height: 1.6; color: #294a32; text-align: left; overflow-wrap: anywhere; }
+.admin-login-form .admin-login-feedback { margin: 0; }
+.admin-login-error { background: #f9ece7; color: #862c28; }
+.admin-login-caption { margin-top: 24px; color: #e1e6d8; font-size: 12px; letter-spacing: .025em; text-align: center; }
+.admin-login-page :where(button, input, a):focus-visible { outline: 3px solid #3c5c2d; outline-offset: 3px; }
+@media (max-width: 440px) {
+  .admin-login-page { padding: 24px 16px; }
+  .admin-login-card { padding: 30px 23px 22px; }
+  .admin-login-title { font-size: 30px; }
+}
+@media (max-height: 660px) {
+  .admin-login-page { justify-content: flex-start; padding-top: 20px; padding-bottom: 20px; }
+}
+

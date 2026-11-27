@@ -1,0 +1,21 @@
+<!-- Ilustração vetorial original criada para Fibrarte. Sem imagens ou fontes externas. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" fill="none">
+ <defs>
+  <linearGradient id="bg" x2="1600" y2="1100" gradientUnits="userSpaceOnUse"><stop stop-color="#143f30"/><stop offset=".55" stop-color="#254a35"/><stop offset="1" stop-color="#102f25"/></linearGradient>
+  <linearGradient id="leaf" x2="310" y2="720" gradientUnits="userSpaceOnUse"><stop stop-color="#64825a"/><stop offset="1" stop-color="#294d38"/></linearGradient>
+  <g id="banana">
+   <path d="M0 0C-172 90-201 278-124 471C-92 550-35 646 0 752C29 629 105 561 148 462C227 279 160 79 0 0Z" fill="url(#leaf)"/>
+   <path d="M0 15C-19 251 18 504 0 752" stroke="#a2ac76" stroke-opacity=".44" stroke-width="3"/>
+   <g stroke="#b3bc8c" stroke-opacity=".19" stroke-width="1.5">
+    <path d="M-4 104L-92 143M-7 159L-127 208M-7 218L-146 277M-5 281L-149 344M-1 347L-136 410M3 412L-111 473M5 477L-79 536M6 541L-48 589M-4 104L80 137M-7 159L116 195M-7 218L145 251M-5 281L159 315M-1 347L151 377M3 412L130 439M5 477L101 500M6 541L64 563"/>
+   </g>
+   <path d="M0 752C-5 801 8 850 30 907" stroke="#7d9167" stroke-opacity=".4" stroke-width="5"/>
+  </g>
+ </defs>
+ <path fill="url(#bg)" d="M0 0h1600v1100H0z"/>
+ <use href="#banana" transform="translate(55 -160) rotate(-29) scale(1.15)" opacity=".7"/>
+ <use href="#banana" transform="translate(1520 -70) rotate(34) scale(.98)" opacity=".8"/>
+ <use href="#banana" transform="translate(-70 750) rotate(-113) scale(.94)" opacity=".55"/>
+ <use href="#banana" transform="translate(1530 1220) rotate(158) scale(1.12)" opacity=".7"/>
+ <path d="M0 0h1600v1100H0z" fill="#102e24" opacity=".17"/>
+</svg>

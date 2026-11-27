@@ -1,0 +1,41 @@
+{
+  "name": "fibrarte-catalogo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "build:development": "node scripts/build-development.mjs",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.cjs",
+    "test:rules": "node --test tests/firestore.rules.cjs"
+  },
+  "dependencies": {
+    "@fontsource/courier-prime": "^5.3.0",
+    "@fontsource/crimson-pro": "^5.3.0",
+    "canvas-confetti": "^1.9.4",
+    "firebase": "^13.0.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^1.16.0",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsqr": "^1.4.0",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7"
+  }
+}

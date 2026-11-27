@@ -1,0 +1,73 @@
+FIBRARTE — REQUISITOS REGISTRADOS PARA A ETAPA D7
+Registro: 24/11/2026
+Situação: requisitos para implementação futura. Não implementados neste registro.
+Origem: atualização solicitada pela responsável pelo projeto durante a D3.
+
+1. CENTRALIZAÇÃO
+A seção administrativa Portfólios deverá centralizar visualização, compartilhamento e geração de materiais de divulgação do catálogo geral e dos portfólios individuais das artesãs.
+
+2. FUNCIONALIDADES PARA AMBOS OS TIPOS DE PORTFÓLIO
+- Visualizar a versão pública online.
+- Copiar o link público.
+- Compartilhar pelo WhatsApp.
+- Gerar QR Code.
+- Baixar QR Code em PNG.
+- Gerar placa de divulgação com QR Code em PDF e PNG.
+- Imprimir a placa de divulgação.
+- Gerar catálogo ilustrado completo em PDF.
+- Gerar catálogo ilustrado em imagens PNG, organizado por páginas.
+
+3. CONTEÚDO E CONSISTÊNCIA
+O catálogo geral conterá todas as peças publicadas.
+O portfólio individual conterá exclusivamente as peças associadas à artesã selecionada.
+Produtos arquivados não poderão aparecer nos materiais.
+Cada catálogo ilustrado apresentará fotografias, nomes, preços, autoria quando conhecida, contato institucional, data de geração e QR Code da respectiva versão online.
+Não atribuir autoria a peças sem criadora identificada.
+Os materiais deverão seguir logotipo, cores e tipografia oficiais da Fibrarte, com elementos botânicos discretos.
+
+4. INFRAESTRUTURA E GERAÇÃO
+Priorizar geração no próprio dispositivo.
+Não depender de serviços pagos ou de armazenamento permanente dos arquivos no Firebase.
+Avaliar na D7 capacidade de memória, tamanho e paginação em celulares, preservando a qualidade das fotografias e a legibilidade dos materiais.
+
+5. LINKS E QR CODES
+Usar endereços públicos estáveis e compartilháveis para o catálogo geral e para o ID permanente de cada artesã.
+Não gerar materiais definitivos apontando para localhost ou ambientes temporários de desenvolvimento.
+A origem pública definitiva deverá ser verificada e aprovada antes de habilitar a geração definitiva; não utilizar automaticamente a origem de desenvolvimento como destino final.
+Os destinos deverão ser públicos e funcionar sem autenticação dos clientes.
+A futura implementação deverá impedir geração definitiva quando a origem ainda for local ou temporária.
+
+6. SEGURANÇA E FINALIDADE
+Gerar e baixar materiais somente dentro da área administrativa protegida, com autenticação e autorização existentes.
+Os links e QR Codes direcionam para páginas públicas, sem expor rotas administrativas.
+Não incluir credenciais, dados privados ou registros arquivados nos materiais.
+Não confundir divulgação com exportações técnicas, exportação de fotografias ou backups. Essas finalidades permanecerão separadas.
+
+7. REAPROVEITAMENTO A ANALISAR NA D7
+Referências existentes, preservadas sem alteração por este registro:
+- src/screens/AdminScreen.tsx: QRCode.toDataURL, estado qrCodeDataUrl, handlePrintCard e rotina de download do QR Code. Geração atual com a biblioteca qrcode e impressão de placa por janela HTML e window.print.
+- src/screens/PortfoliosScreen.tsx: seção existente para selecionar artesã e visualizar/compartilhar portfólios.
+- src/components/PortfolioLinkActions.tsx: ações existentes de visualização, cópia e compartilhamento.
+- src/services/portfolioSharing.ts: construção dos links públicos, aviso de alcance local, cópia e compartilhamento nativo.
+- src/services/publicArtisans.ts: portfolioPath e identificadores permanentes das artesãs.
+- src/assets: logotipo, símbolo, ilustração botânica e demais recursos oficiais já presentes.
+A presença de código não comprova suporte a todas as saídas PDF/PNG pretendidas. A D7 deverá analisar e testar o que pode ser reutilizado, incluindo comportamento em celular e endereços públicos válidos.
+As exportações CSV, JSON e ZIP existentes não constituem o catálogo ilustrado solicitado.
+
+8. CRITÉRIOS PARA A FUTURA VALIDAÇÃO
+- Repetir todas as funcionalidades no catálogo geral e em portfólio individual.
+- Verificar exclusão de produtos arquivados e ausência de produtos de outras artesãs nos portfólios individuais.
+- Preservar produtos sem autoria no catálogo geral.
+- Testar QR Codes e links em dispositivo sem autenticação.
+- Validar bloqueio de localhost e ambientes temporários para materiais definitivos.
+- Validar fotografias, preços, autoria, contato e data de geração.
+- Conferir paginação, margens, legibilidade e qualidade dos arquivos PDF e PNG.
+- Testar download e impressão em computador e celular, além de falhas/cancelamentos da geração.
+- Confirmar que o processo não grava arquivos permanentemente no Firebase nem altera os dados de origem.
+
+9. LIMITE DESTA ATUALIZAÇÃO
+Apenas registrar requisitos e preservar os recursos existentes.
+A implementação e o redesign completo serão realizados na D7.
+Não ampliar o escopo da D3 por causa deste registro.
+Sem deploy ou alterações em dados/configurações de produção.
+Novas funcionalidades dependem da execução e revisão da etapa correspondente.

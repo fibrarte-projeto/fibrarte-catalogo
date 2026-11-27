@@ -1,0 +1,32 @@
+/* D8.2 — cartões institucionais e exportações sobre a estrutura administrativa aprovada. */
+.a82-settings {min-width:0;}
+.a82-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start;}
+.a82-card {min-width:0;padding:24px;border:1px solid var(--a3-line);border-radius:10px;background:white;}
+.a82-card>h2 {display:flex;align-items:center;gap:10px;font:700 27px/1.2 'Crimson Pro',Georgia,serif;color:var(--a3-green);margin:0 0 8px;}
+.a82-card>h2>svg {flex-shrink:0;}
+.a82-description {font-size:13px;color:var(--a3-muted);margin:0 0 22px;line-height:1.6;}
+.a82-field {display:grid;gap:8px;margin:0 0 20px;min-width:0;}
+.a82-field>label {font-size:13px;font-weight:600;}
+.a82-card .brand-input {width:100%;min-width:0;max-width:360px;min-height:46px;font:400 16px/1.4 Arial,Helvetica,sans-serif;padding:10px 12px;border:1px solid #a7ad9e;border-radius:6px;background:var(--a3-paper);}
+.a82-field input[readonly] {background:#f0f2e9;color:var(--a3-muted);}
+.a82-field p {font-size:12px;line-height:1.5;color:var(--a3-muted);}
+.a82-field .a82-validation {color:var(--a3-wine);}
+.a82-validation:empty {display:none;}
+.a82-field input[aria-invalid=true] {border-color:var(--a3-wine);}
+.a82-pending,.a82-empty-contact {font-size:12px;color:var(--a3-muted);line-height:1.6;margin:14px 0;}
+.a82-test-contact {margin-bottom:18px;}
+.a82-save {margin-top:20px;display:flex;justify-content:flex-end;}
+.a82-count {font-size:12px;color:var(--a3-green);margin:-10px 0 15px;}
+.a82-export-list {display:grid;gap:0;}
+.a82-export-action {display:grid;grid-template-columns:40px minmax(0,1fr) 18px;align-items:center;gap:12px;padding:17px 0;text-align:left;border-bottom:1px solid var(--a3-line);min-width:0;width:100%;}
+.a82-export-action:first-child {border-top:1px solid var(--a3-line);}
+.a82-export-icon {display:grid;place-items:center;width:40px;height:40px;background:#edf0e7;border-radius:6px;color:var(--a3-green);}
+.a82-export-action strong {display:block;font-size:13px;font-weight:600;line-height:1.5;color:var(--a3-green);overflow-wrap:anywhere;}
+.a82-export-action>span>span {display:block;font-size:12px;line-height:1.6;color:var(--a3-muted);margin-top:4px;}
+.a82-export-action>svg {color:var(--a3-green);}
+.a82-export-action:hover:not(:disabled) strong {text-decoration:underline;text-underline-offset:3px;}
+.a82-export-note {font-size:11px;line-height:1.6;color:var(--a3-muted);margin:18px 0 0;}
+.a82-card .a3-message {margin-top:16px;margin-bottom:0;}
+.a82-card .a3-message>.a3-button {margin-top:10px;display:flex;}
+@media(max-width:1150px){.a82-grid {grid-template-columns:minmax(0,1fr);gap:20px;}.a82-settings {max-width:820px;}.a82-card .brand-input {max-width:420px;}}
+@media(max-width:600px){.a82-card {padding:20px 16px;}.a82-card>h2 {font-size:25px;gap:8px;}.a82-grid {gap:16px;}.a82-description {margin-bottom:18px;}.a82-save .a3-button {width:100%;}.a82-export-action {grid-template-columns:34px minmax(0,1fr) 16px;gap:10px;padding:16px 0;}.a82-export-icon {width:34px;height:36px;}.a82-export-action strong {font-size:13px;}.a82-export-action>span>span {font-size:12px;}.a82-field {margin-bottom:18px;}}

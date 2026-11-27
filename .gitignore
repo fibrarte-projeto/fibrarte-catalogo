@@ -1,0 +1,50 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies and Builds
+node_modules
+dist
+dist-ssr
+
+# Local overrides
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Vercel CLI
+.vercel
+
+# Environment variables & Secret Keys
+.env
+.env.*
+.env*.local
+!.env.example
+serviceAccountKey.json
+firebase-adminsdk*.json
+*.pem
+*.key
+
+# Ferramentas e caches locais de teste isolado
+.tools/
+
+# Cache de publicação do Firebase Hosting
+.firebase/
+
+# Exportações, demonstrações e artefatos gerados apenas localmente
+output/
+*.tsbuildinfo

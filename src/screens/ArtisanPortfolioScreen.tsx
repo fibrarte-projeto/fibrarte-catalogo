@@ -1,0 +1,31 @@
+import {useEffect,useState} from 'react';
+import type {Product} from '../types';
+import type {Profiles} from '../services/publicArtisans';
+import {validArtisanId} from '../services/publicArtisans';
+import {PublicLink} from '../components/PublicLink';
+import {ArtisanAvatar} from '../components/ArtisanAvatar';
+import {BananaLeafDecoration} from '../components/BananaLeafDecoration';
+import {CatalogProductCard} from '../components/CatalogProductCard';
+import {normalizeSearch,groupCatalogProducts} from '../services/catalogView';
+import {productPath} from '../services/productDetails';
+import {ArrowLeft,Search,WifiOff} from 'lucide-react';
+import '../public-artisans.css';
+export const portfolioProducts=(pieces:Product[],artisanId:string)=>pieces.filter(piece=>piece.artisanId===artisanId&&!(piece as Product&{deletedAt?:unknown}).deletedAt&&(piece as Product&{archived?:boolean}).archived!==true);
+export function ArtisanPortfolioScreen({artisanId,profiles,pieces,catalogReady,catalogStatus='Carregando peças…',navigate,onRetry}:{artisanId:string;profiles:Profiles;pieces:Product[];catalogReady:boolean;catalogStatus?:string;contactPhone?:string;navigate:(path:string)=>void;onRetry:()=>void}){
+ const [search,setSearch]=useState(''),[category,setCategory]=useState(''),[expanded,setExpanded]=useState(false);
+ useEffect(()=>{setSearch('');setCategory('');setExpanded(false);},[artisanId]);
+ const result=validArtisanId(artisanId)?profiles[artisanId]:{status:'missing' as const};const profile=result?.profile;
+ const own=groupCatalogProducts(portfolioProducts(pieces,artisanId)),query=normalizeSearch(search);
+ const categories=Array.from(new Map(own.filter(p=>p.categoryId&&p.categoryName).map(p=>[p.categoryId!,p.categoryName!])).entries()).sort((a,b)=>a[1].localeCompare(b[1],'pt-BR'));
+ const usefulCategories=categories.length>1||categories.length===1&&own.some(p=>!p.categoryId);
+ const filtered=own.filter(p=>(!query||normalizeSearch(p.name).includes(query))&&(!category||p.categoryId===category));
+ const clear=()=>{setSearch('');setCategory('');};
+ const loadingProducts=!catalogReady&&/carregando|aguardando|sem confirmação/i.test(catalogStatus);
+ return <section className="d1-container d71-page d71-portfolio" id="portfolio-content" aria-label="Portfólio da artesã"><PublicLink href="/artesas" navigate={navigate} className="d71-return"><ArrowLeft size={16} aria-hidden="true"/>Nossas artesãs</PublicLink>
+ {!result||result.status==='loading'?<section className="d71-profile-loading" role="status" aria-busy="true"><h1>Carregando portfólio…</h1></section>:result.status==='missing'?<section className="d1-empty" role="status"><h1>Portfólio não encontrado</h1><p>O endereço pode estar incorreto ou este cadastro não está disponível.</p><div className="d71-state-actions"><PublicLink href="/artesas" navigate={navigate} className="d1-button d1-button-primary">Nossas artesãs</PublicLink><PublicLink href="/" navigate={navigate} className="d1-button">Catálogo geral</PublicLink></div></section>:result.status==='error'?<section className="d1-empty" role="alert"><WifiOff size={28} aria-hidden="true"/><h1>Não foi possível carregar o portfólio</h1><p>{result.message||'Confira a conexão e tente novamente.'}</p><button type="button" className="d1-button d1-button-primary" onClick={onRetry}>Tentar novamente</button></section>:profile&&<>
+ <header className="d71-profile-intro"><ArtisanAvatar name={profile.name} photoData={profile.photoData} className="d71-avatar d71-profile-avatar" initialsClassName="d71-initials"/><div className="d71-profile-copy"><p className="d1-eyebrow">Artesã Fibrarte</p><h1>{profile.name}</h1>{profile.presentation?.trim()&&<><p id="artisan-presentation-public" className={`d71-profile-presentation${expanded||profile.presentation.length<=260?' is-expanded':''}`}>{profile.presentation}</p>{profile.presentation.length>260&&<button type="button" className="d1-text-button" aria-expanded={expanded} aria-controls="artisan-presentation-public" onClick={()=>setExpanded(!expanded)}>{expanded?'Recolher apresentação':'Ler apresentação'}</button>}</>}</div><BananaLeafDecoration/></header>
+ <section className="d71-creations" aria-labelledby="artisan-creations-title"><h2 id="artisan-creations-title">Conheça minhas criações</h2><div className="d71-searchbar"><label className="d1-search" htmlFor="portfolio-search"><Search size={18} aria-hidden="true"/><span className="d1-sr-only">Buscar peças no portfólio</span><input id="portfolio-search" type="search" placeholder="Buscar peças no portfólio" value={search} onChange={event=>setSearch(event.target.value)}/></label>{usefulCategories&&<label className="d71-category" htmlFor="portfolio-category"><span className="d1-sr-only">Filtrar por categoria</span><select id="portfolio-category" value={category} onChange={event=>setCategory(event.target.value)}><option value="">Todas as categorias</option>{categories.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>}{(search||category)&&<button type="button" className="d1-text-button" onClick={clear}>Limpar filtros</button>}</div>
+ {loadingProducts?<div className="d1-product-grid" role="status" aria-label="Carregando criações" aria-busy="true">{Array.from({length:3},(_,i)=><div key={i} className="d1-skeleton" aria-hidden="true"><div/><span/><span/></div>)}</div>:!catalogReady?<section className="d1-empty" role="alert"><h3>Não foi possível carregar as peças</h3><p>Confira a conexão e tente novamente.</p><button type="button" className="d1-button d1-button-primary" onClick={onRetry}>Tentar novamente</button></section>:!own.length?<section className="d1-empty" role="status"><h3>Em breve, novas criações estarão disponíveis por aqui.</h3></section>:!filtered.length?<section className="d1-empty" role="status"><h3>Nenhuma peça encontrada.</h3><p>Tente outro nome ou limpe os filtros.</p><button type="button" className="d1-button" onClick={clear}>Limpar busca e filtros</button></section>:<><p className="d71-result-count" role="status">{filtered.length} {filtered.length===1?'peça':'peças'}</p><div className="d1-product-grid">{filtered.map(piece=><CatalogProductCard key={piece.id} piece={piece} profiles={profiles} navigate={navigate} headingLevel={3} onDetails={()=>navigate(productPath(piece.id))}/>)}</div></>}
+ </section></>}
+ </section>;
+}

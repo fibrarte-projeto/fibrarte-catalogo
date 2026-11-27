@@ -1,0 +1,24 @@
+const test=require('node:test'),assert=require('node:assert/strict');const{load,hooks,jsx,nodes,text}=require('./helpers.cjs');
+const phone=load('src/services/institutionalPhone.ts',{}),info=load('src/services/institutionalInfo.ts',{'./institutionalPhone':phone});
+test('D8.2 integrada: nome editável obrigatório, Instagram normalizado, e-mail e endereço opcionais',()=>{
+ assert.equal(info.normalizeInstitutionField('storeName','  Fibrarte Associação  '),'Fibrarte Associação');assert.throws(()=>info.normalizeInstitutionField('storeName','   '));
+ for(const value of ['@Fibrarte.Demo','Fibrarte.Demo','https://www.instagram.com/fibrarte.demo/'])assert.equal(info.normalizeInstitutionField('instagram',value),'fibrarte.demo');
+ for(const value of ['@foo/bar','https://evil.invalid/user','bad..name','name?query','user.'])assert.throws(()=>info.normalizeInstitutionField('instagram',value));
+ assert.equal(info.normalizeInstitutionField('email',' Contato@EXAMPLE.INVALID '),'Contato@example.invalid');for(const value of ['bad','a@bad','a\r\n@example.invalid','.a@example.invalid','a..b@example.invalid'])assert.throws(()=>info.normalizeInstitutionField('email',value));
+ assert.equal(info.normalizeInstitutionField('address','Rua A, 123\nCentro, Missão Velha - CE'),'Rua A, 123\nCentro, Missão Velha - CE');assert.throws(()=>info.normalizeInstitutionField('address','A'.repeat(501)));
+ for(const key of['instagram','email','address','contactPhone'])assert.equal(info.normalizeInstitutionField(key,''),'');
+});
+test('D8.2 integrada: todos os contatos, somente WhatsApp, somente Instagram e nenhum se reorganizam no rodapé real',()=>{
+ const h=hooks();const Footer=load('src/components/CatalogChrome.tsx',{react:h.react,'react/jsx-runtime':jsx,'lucide-react':{},'../services/institutionalPhone':phone,'../services/institutionalInfo':info,'../assets/banana-leaf-decoration.png':'leaf.png','../assets/fibrarte-wordmark.svg':'logo','../assets/fibrarte-symbol-flat.png':'symbol.png','../assets/fibrarte-symbol-transparent.png':'symbol','./PublicLink':{PublicLink:'Link'}}).CatalogFooter;
+ const settings={storeName:'Fibrarte Associação',contactPhone:'5585912345678',instagram:'fibrarte.demo',email:'contato@example.invalid',address:'Rua de demonstração, 123\nCentro - Município/CE'};
+ let t=h.render(Footer,{contactPhone:'',settings,navigate(){}});assert.match(text(t),/Fibrarte Associação|Rua de demonstração/);for(const href of['https://wa.me/5585912345678','https://www.instagram.com/fibrarte.demo/','mailto:contato%40example.invalid'])assert.ok(nodes(t).some(n=>n.type==='a'&&n.props.href===href));assert.equal(nodes(t).filter(n=>n.type==='address').length,1);
+ t=h.render(Footer,{contactPhone:'',settings:{instagram:'fibrarte.demo'},navigate(){}});assert.ok(nodes(t).some(n=>n.type==='a'&&n.props.href.includes('instagram')));assert.equal(nodes(t).filter(n=>n.type==='address').length,0);assert.doesNotMatch(text(t),/wa\.me|mailto:/);
+ t=h.render(Footer,{contactPhone:'',settings:{},navigate(){}});assert.doesNotMatch(text(t),/Entre em contato|MapPin|mailto:|wa\.me|instagram\.com/);assert.match(text(t),/d1-footer-no-contact/);
+ t=h.render(Footer,{contactPhone:'',settings:{contactPhone:'5585912345678'},navigate(){}});assert.ok(nodes(t).some(n=>n.type==='a'&&n.props.href.startsWith('https://wa.me/')));assert.doesNotMatch(text(t),/mailto:|instagram\.com/);
+});
+test('D8.2 integrada: materiais projetam contatos públicos atuais e não incluem autenticação ou dados administrativos',()=>{
+ const validation=load('src/services/productValidation.ts',{}),view=load('src/services/catalogView.ts',{'./productValidation':validation});const model=load('src/services/promotionModel.ts',{'./institutionalInfo':info,'./catalogView':view,'./productValidation':validation});const piece={id:'p',name:'Peça',description:'',photoData:'data:foto',priceCents:1000,createdAt:1};
+ const settings={storeName:'Nome atualizado',contactPhone:'5585912345678',instagram:'@fibrarte.demo',email:'contato@example.invalid',address:'Endereço institucional',token:'private-token',adminEmail:'private@example.invalid'};
+ const source=model.promotionSource([piece],[],'https://fibrarte-desenvolvimento.web.app/',undefined,'','2026-11-24T12:00:00Z',settings);assert.equal(source.institution.name,'Nome atualizado');assert.equal(source.institution.instagram.text,'@fibrarte.demo');assert.equal(source.institution.email.text,'contato@example.invalid');assert.equal(source.institution.address,'Endereço institucional');assert.doesNotMatch(JSON.stringify(source),/private-token|private@example/);
+ const removed=model.promotionSource([piece],[],'https://fibrarte-desenvolvimento.web.app/',undefined,'',undefined,{...settings,instagram:'',email:'',address:'',contactPhone:''});assert.equal(removed.institution.instagram,undefined);assert.equal(removed.institution.email,undefined);assert.equal(removed.institution.address,'');assert.equal(removed.contact,'');
+});

@@ -1,0 +1,6 @@
+.development-preview-toolbar {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:8px 12px;background:#fffbe7;border-bottom:1px solid #dddfd3;color:#3c5c2d;font:13px Arial,sans-serif;}
+.development-preview-toolbar>a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid #3c5c2d;border-radius:6px;text-decoration:none;}
+.development-preview-toolbar>a[aria-current] {background:#3c5c2d;color:#fffbe7;}
+.development-preview-toolbar>a:focus-visible {outline:3px solid #bd0239;outline-offset:3px;}
+.development-preview-stage {display:flex;justify-content:center;min-height:calc(100svh - 65px);padding:22px 12px;background:#f1f2e9;}
+.development-preview-phone {display:block;width:390px;max-width:100%;height:844px;max-height:calc(100svh - 110px);min-height:320px;border:1px solid #a7ad9e;border-radius:20px;background:#fffef9;box-shadow:0 12px 40px #151a1412;}

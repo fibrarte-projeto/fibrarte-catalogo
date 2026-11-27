@@ -1,0 +1,159 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/administrators/$(request.auth.uid))
+        && get(/databases/$(database)/documents/administrators/$(request.auth.uid)).data.active == true;
+    }
+    function validPhoto(photo) {
+      return photo is string && photo.size() >= 40 && photo.size() <= 500000
+        && (photo.matches('^data:image/jpeg;base64,/9j/[A-Za-z0-9+/]*={0,2}$')
+          || photo.matches('^data:image/png;base64,iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$')
+          || photo.matches('^data:image/webp;base64,UklGR[A-Za-z0-9+/]*={0,2}$'));
+    }
+    function validFields(data) {
+      return data.keys().hasAll(['name','description','priceCents','photoData','updatedAt','updatedBy','lastMutationId'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.name.matches('.*\\S.*')
+        && data.description is string && (data.description.size() <= 500 || (resource != null && data.description == resource.data.description))
+        && data.priceCents is int && data.priceCents >= 1 && data.priceCents <= 100000000
+        && data.updatedAt == request.time && data.updatedBy == request.auth.uid
+        && data.lastMutationId is string && data.lastMutationId.matches('^[A-Za-z0-9_-]{1,128}$');
+    }
+    function validAuthorship(data) {
+      return !data.keys().hasAny(['artisanId','artisanName'])
+        || (data.keys().hasAll(['artisanId','artisanName'])
+          && data.artisanId is string && data.artisanId.matches('^[A-Za-z0-9_-]{1,128}$')
+          && data.artisanName is string
+          && exists(/databases/$(database)/documents/artisans/$(data.artisanId))
+          && get(/databases/$(database)/documents/artisans/$(data.artisanId)).data.active == true
+          && data.artisanName == get(/databases/$(database)/documents/artisans/$(data.artisanId)).data.name);
+    }
+    function validDetails(data) {
+      return (!data.keys().hasAny(['material']) || (data.material is string && data.material.size() <= 200))
+        && (!data.keys().hasAny(['measurements']) || (data.measurements is string && data.measurements.size() <= 200));
+    }
+    function validCategory(data) {
+      return !data.keys().hasAny(['categoryId','categoryName'])
+        || (data.keys().hasAll(['categoryId','categoryName'])
+          && data.categoryId is string && data.categoryId.size() <= 80 && data.categoryId.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
+          && exists(/databases/$(database)/documents/categories/$(data.categoryId))
+          && data.categoryName == get(/databases/$(database)/documents/categories/$(data.categoryId)).data.name);
+    }
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow create: if isAdmin()
+        && categoryId.size() <= 80 && categoryId.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
+        && request.resource.data.keys().hasOnly(['name','key','createdAt','createdBy'])
+        && request.resource.data.keys().hasAll(['name','key','createdAt','createdBy'])
+        && request.resource.data.key == categoryId
+        && request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 60
+        && request.resource.data.name.matches('.*\\S.*')
+        && !request.resource.data.name.matches('^\\s.*') && !request.resource.data.name.matches('.*\\s$') && !request.resource.data.name.matches('.*\\s\\s.*')
+        && request.resource.data.createdAt == request.time && request.resource.data.createdBy == request.auth.uid;
+      allow update, delete: if false;
+    }
+    function validRestoration(data, archived) {
+      return archived.deletedAt is timestamp && archived.product is map
+        && archived.deletedAt <= request.time
+        && request.time < archived.deletedAt + duration.value(30, 'd')
+        && data.diff(archived.product).affectedKeys().hasOnly(['updatedAt','updatedBy','lastMutationId','restoredAt','restoredBy'])
+        && data.keys().hasAll(['updatedAt','updatedBy','lastMutationId','restoredAt','restoredBy'])
+        && data.updatedAt == request.time && data.updatedBy == request.auth.uid
+        && data.restoredAt == request.time && data.restoredBy == request.auth.uid
+        && data.lastMutationId is string && data.lastMutationId.matches('^[A-Za-z0-9_-]{1,128}$');
+    }
+    match /products/{productId} {
+      allow read: if true;
+      allow create: if isAdmin() && productId.matches('^[A-Za-z0-9_-]{1,128}$')
+        && ((!exists(/databases/$(database)/documents/deletedProducts/$(productId))
+        && !existsAfter(/databases/$(database)/documents/deletedProducts/$(productId))
+        && request.resource.data.keys().hasOnly(['name','description','priceCents','photoData','createdAt','createdBy','updatedAt','updatedBy','lastMutationId','artisanId','artisanName','categoryId','categoryName','material','measurements'])
+        && request.resource.data.keys().hasAll(['createdAt','createdBy'])
+        && validDetails(request.resource.data) && validCategory(request.resource.data) && validFields(request.resource.data) && validPhoto(request.resource.data.photoData) && validAuthorship(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.createdBy == request.auth.uid)
+        || (exists(/databases/$(database)/documents/deletedProducts/$(productId))
+          && !existsAfter(/databases/$(database)/documents/deletedProducts/$(productId))
+          && validRestoration(request.resource.data, get(/databases/$(database)/documents/deletedProducts/$(productId)).data)));
+      allow update: if isAdmin()
+        && !exists(/databases/$(database)/documents/deletedProducts/$(productId))
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','description','priceCents','photoData','updatedAt','updatedBy','lastMutationId','artisanId','artisanName','categoryId','categoryName','material','measurements'])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['artisanId','artisanName'])
+          || validAuthorship(request.resource.data))
+        && validDetails(request.resource.data)
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['categoryId','categoryName']) || validCategory(request.resource.data))
+        && validFields(request.resource.data)
+        && (request.resource.data.photoData == resource.data.photoData || validPhoto(request.resource.data.photoData));
+      // Só sai da coleção pública se o registro COMPLETO for arquivado atomicamente.
+      allow delete: if isAdmin()
+        && !exists(/databases/$(database)/documents/deletedProducts/$(productId))
+        && existsAfter(/databases/$(database)/documents/deletedProducts/$(productId))
+        && getAfter(/databases/$(database)/documents/deletedProducts/$(productId)).data.product == resource.data
+        && getAfter(/databases/$(database)/documents/deletedProducts/$(productId)).data.deletedAt == request.time
+        && getAfter(/databases/$(database)/documents/deletedProducts/$(productId)).data.deletedBy == request.auth.uid;
+    }
+    match /deletedProducts/{productId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        && exists(/databases/$(database)/documents/products/$(productId))
+        && !existsAfter(/databases/$(database)/documents/products/$(productId))
+        && request.resource.data.keys().hasOnly(['product','deletedAt','deletedBy'])
+        && request.resource.data.keys().hasAll(['product','deletedAt','deletedBy'])
+        && request.resource.data.product == get(/databases/$(database)/documents/products/$(productId)).data
+        && request.resource.data.deletedAt == request.time
+        && request.resource.data.deletedBy == request.auth.uid;
+      allow update: if false;
+      // Restauração integral dentro de 30 dias ou exclusão manual definitiva pela administradora.
+      // Um produto ativo nunca pode ser removido por este caminho.
+      allow delete: if isAdmin()
+        && !exists(/databases/$(database)/documents/products/$(productId))
+        && ((!existsAfter(/databases/$(database)/documents/products/$(productId)))
+          || (existsAfter(/databases/$(database)/documents/products/$(productId))
+            && validRestoration(getAfter(/databases/$(database)/documents/products/$(productId)).data, resource.data)));
+    }
+    function validArtisan(data) {
+      return data.keys().hasAll(['name','presentation','photoData','active','createdAt','createdBy','updatedAt','updatedBy','lastMutationId'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.name.matches('.*\\S.*')
+        && !data.name.matches('^\\s.*') && !data.name.matches('.*\\s$') && !data.name.matches('.*\\s\\s.*')
+        && data.presentation is string && data.presentation.size() <= 1000
+        && data.photoData is string && (data.photoData == '' || validPhoto(data.photoData))
+        && data.active is bool
+        && data.updatedAt == request.time && data.updatedBy == request.auth.uid
+        && data.lastMutationId is string && data.lastMutationId.matches('^[A-Za-z0-9_-]{1,128}$');
+    }
+    match /artisans/{artisanId} {
+      // Documentos contêm somente informações públicas. Links diretos incluem desativadas.
+      // Listagem pública exige where('active', '==', true); administração lista todas.
+      allow get: if true;
+      allow list: if resource.data.active == true || isAdmin();
+      allow create: if isAdmin() && artisanId.matches('^[A-Za-z0-9_-]{1,128}$')
+        && request.resource.data.keys().hasOnly(['name','presentation','photoData','active','createdAt','createdBy','updatedAt','updatedBy','lastMutationId'])
+        && validArtisan(request.resource.data) && request.resource.data.active == true
+        && request.resource.data.createdAt == request.time && request.resource.data.createdBy == request.auth.uid;
+      allow update: if isAdmin() && validArtisan(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','presentation','photoData','active','updatedAt','updatedBy','lastMutationId']);
+      allow delete: if false;
+    }
+    match /settings/store {
+      allow read: if true;
+      function validInstitution(data) {
+        return (!data.keys().hasAny(['contactPhone']) || (data.contactPhone is string && (data.contactPhone == '' || data.contactPhone.matches('^55(11|12|13|14|15|16|17|18|19|21|22|24|27|28|31|32|33|34|35|37|38|41|42|43|44|45|46|47|48|49|51|53|54|55|61|62|63|64|65|66|67|68|69|71|73|74|75|77|79|81|82|83|84|85|86|87|88|89|91|92|93|94|95|96|97|98|99)(9[0-9]{8}|[2-5][0-9]{7})$'))))
+          && (!data.keys().hasAny(['storeName']) || (data.storeName is string && data.storeName.size() >= 1 && data.storeName.size() <= 100 && data.storeName.matches('.*\\S.*')))
+          && (!data.keys().hasAny(['instagram']) || (data.instagram is string && (data.instagram == '' || (data.instagram.matches('^[a-z0-9_][a-z0-9_.]{0,29}$') && !data.instagram.matches('.*[.][.].*') && !data.instagram.matches('.*[.]$')))))
+          && (!data.keys().hasAny(['email']) || (data.email is string && data.email.size() <= 254 && (data.email == '' || data.email.matches("^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+([.][A-Za-z0-9-]+)+$"))))
+          && (!data.keys().hasAny(['address']) || (data.address is string && data.address.size() <= 500));
+      }
+      allow create: if isAdmin() && request.resource.data.keys().hasOnly(['storeName','contactPhone','instagram','email','address']) && validInstitution(request.resource.data);
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['storeName','contactPhone','instagram','email','address']) && validInstitution(request.resource.data);
+      allow delete: if false;
+    }
+    match /administrators/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid && resource.data.active == true;
+      allow list, create, update, delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

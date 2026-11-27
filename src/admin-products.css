@@ -1,0 +1,75 @@
+/* D4: refinamento exclusivo da listagem de peças; navegação D3.1 preservada. */
+.a3-products .a3-row-actions {gap:12px;}
+.a3-products .a3-archive {min-height:44px;min-width:70px;gap:6px;font-size:12px;border-radius:6px;}
+.a3-products .a3-archive:hover:not(:disabled) {text-decoration:underline;text-underline-offset:3px;}
+.a3-products .a3-table th:first-child {width:92px;}
+.a3-products .a3-table th:nth-child(2) {width:auto;}
+.a3-products .a3-table th:nth-child(3) {width:22%;}
+.a3-products .a3-table th:nth-child(4) {width:110px;}
+.a3-products .a3-table th:last-child {width:174px;}
+.a3-products .a3-table td {padding-top:10px;padding-bottom:10px;}
+.a3-products .a3-table :is(th,td):first-child {padding-left:12px;padding-right:6px;}
+.a3-products .a3-table :is(th,td):nth-child(2) {padding-left:4px;}
+.a3-products .a3-product-name {max-width:100%;}
+.a3-products .a3-price {font-size:14px;font-variant-numeric:tabular-nums;}
+.a3-products .a3-total {font-variant-numeric:tabular-nums;}
+.a4-mobile-pagination {display:none;}
+@media(min-width:1001px) {.a3-products .a3-thumbnail {width:68px;height:68px;}}
+@media(max-width:1200px) and (min-width:1001px) {.a3-products .a3-table th:nth-child(4) {width:100px;}.a3-products .a3-table th:last-child {width:172px;}.a3-products .a3-row-actions {gap:10px;}}
+@media(max-width:1000px) {
+ .a3-products .a4-desktop-pagination {display:none;}
+ .a4-mobile-pagination {display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 0 5px;}
+ .a4-mobile-pagination p {font-size:12px;color:var(--a3-muted);}
+ .a4-mobile-pagination .a3-button {width:100%;max-width:360px;}
+ .a3-products .a3-row-actions {gap:4px;}
+ .a3-products .a3-archive {min-height:44px;min-width:64px;font-size:11px;}
+ .a3-products .a3-mobile-products li {grid-template-columns:64px minmax(0,1fr) 66px;gap:12px;padding:10px 12px;}
+ .a3-products .a3-thumbnail {width:64px;height:64px;}
+ .a3-products .a3-mobile-products .a3-price {font-size:14px;margin-top:5px;}
+ .a3-products .a3-mobile-products .a3-author {margin-top:3px;}
+}
+@media(max-width:600px) {.a3-products .a3-mobile-products li {grid-template-columns:58px minmax(0,1fr) 64px;gap:10px;padding:9px 11px;}.a3-products .a3-thumbnail {width:58px;height:64px;}}
+@media(max-width:349px) {.a3-products .a3-mobile-products li {grid-template-columns:48px minmax(0,1fr) 60px;gap:8px;padding:9px;}.a3-products .a3-thumbnail {width:48px;height:58px;}.a3-products .a3-row-actions .a3-edit,.a3-products .a3-archive {min-width:60px;}.a3-products .a3-archive {gap:4px;}}
+/* D4 — seleção explícita, limitada aos itens apresentados. */
+.a3-products input[type=checkbox] {width:20px;height:20px;accent-color:var(--a3-green);cursor:pointer;}
+.a4-checkbox-target {display:flex;align-items:center;justify-content:center;width:44px;min-height:44px;cursor:pointer;}
+.a3-products .a3-table th:first-child {width:44px;}
+.a3-products .a3-table th:nth-child(2) {width:84px;}
+.a3-products .a3-table th:nth-child(3) {width:auto;}
+.a3-products .a3-table th:nth-child(4) {width:20%;}
+.a3-products .a3-table th:nth-child(5) {width:108px;}
+.a3-products .a3-table th:last-child {width:174px;}
+.a3-products .a3-table :is(th,td).a4-selection-cell {padding:0;width:44px;text-align:center;}
+.a4-selection-cell input {vertical-align:middle;}
+.a3-products .a3-table :is(th,td):nth-child(2) {padding-left:8px;padding-right:6px;}
+.a3-products .a3-table :is(th,td):nth-child(3) {padding-left:4px;}
+.a4-selection-bar {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:0 0 18px;padding:14px 16px;background:#edf0e7;border:1px solid var(--a3-line);border-radius:8px;}
+.a4-selection-bar>strong {font-size:13px;color:var(--a3-green);}
+.a4-selection-bar>div {display:flex;gap:10px;flex-wrap:wrap;}
+.a4-selection-bar>p {width:100%;font-size:13px;}
+.a4-clear-mobile,.a4-select-mode-trigger,.a4-mobile-select-all {display:none;}
+.a4-bulk-report {background:var(--a3-paper);}
+.a4-bulk-report>div {margin-bottom:12px;}
+.a4-bulk-report ul {padding-left:18px;list-style:disc;max-height:150px;overflow:auto;margin-top:5px;}
+.a4-bulk-report .a3-button {margin-top:10px;}
+@media(max-width:1200px) and (min-width:1001px) {.a3-products .a3-table th:nth-child(5) {width:100px;}.a3-products .a3-table th:last-child {width:168px;}}
+@media(max-width:1000px) {
+ .a4-select-mode-trigger {display:inline-flex;}
+ .a4-clear-desktop {display:none;}.a4-clear-mobile {display:inline-flex;}
+ .a4-mobile-select-all {display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:12px;color:var(--a3-green);font-size:12px;}
+ .a3-products .a3-mobile-products.is-selecting li {grid-template-columns:44px 58px minmax(0,1fr) 64px;gap:9px;}
+ .a4-mobile-checkbox {display:flex;align-items:center;}
+}
+@media(max-width:600px) {.a3-products .a3-filter-toggle {grid-column:1;grid-row:2;}.a4-select-mode-trigger {grid-column:2;grid-row:2;justify-self:end;}.a4-selection-bar {padding:12px;align-items:start;}.a4-selection-bar>div {width:100%;}.a4-selection-bar>div>.a3-button:first-child {flex:1;}}
+@media(max-width:349px) {.a3-products .a3-mobile-products.is-selecting li {grid-template-columns:44px 48px minmax(0,1fr) 60px;gap:7px;padding:8px;}}
+@media(min-width:1001px){.a3-products .a3-list-filters{display:flex;gap:10px;flex-wrap:wrap;max-width:390px}.a3-products .a3-list-filters select{width:180px}.a3-products .a3-list-filters label{min-width:0}}
+@media(max-width:1000px){.a3-products .a3-list-filters.is-open{display:grid;gap:10px}.a3-products .a3-list-filters label{min-width:0}}
+
+/* Categoria cadastrada: coluna desktop e informação compacta no celular. */
+.a3-products .a3-table th:nth-child(4){width:16%;}
+.a3-products .a3-table th:nth-child(5){width:15%;}
+.a3-products .a3-table th:nth-child(6){width:108px;}
+.a3-products .a3-category{font-size:12px;color:var(--a3-muted);overflow-wrap:anywhere;}
+.a3-products .a3-category-empty{font-size:11px;}
+.a3-products .a3-mobile-products .a3-category{margin-top:3px;font-size:11px;line-height:1.4;}
+@media(max-width:1200px) and (min-width:1001px){.a3-products .a3-table th:nth-child(6){width:100px;}}

@@ -1,0 +1,19 @@
+/* D5: shared create/edit form, preserving the D3.1 administrative shell. */
+.d5-page{width:100%;max-width:1240px;margin:0 auto;padding:24px 32px 32px;min-width:0;color:#151A14}
+.d5-page *{box-sizing:border-box}.d5-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#3C5C2D;margin-bottom:8px}.d5-required{font-size:.8rem;color:#4C5144;margin:8px 0 20px}
+.d5-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:24px;align-items:start}.d5-basic,.d5-visual{display:grid;gap:20px;min-width:0}
+.d5-card{background:#fff;border:1px solid #DAD8C5;border-radius:12px;padding:22px;min-width:0}.d5-card h2{font-size:1.05rem;font-weight:700;margin:0 0 18px}.d5-card p{font-size:.85rem;line-height:1.5;color:#4C5144}.d5-card h2 span,.d5-field>label>span[aria-hidden]{color:#BD0239}
+.d5-field{display:grid;gap:7px;min-width:0;margin-top:16px;align-content:start}.d5-field>label{font-weight:600;font-size:.9rem}.d5-field>label>span{font-weight:400;color:#4C5144}.d5-field .brand-input{min-height:46px;margin:0;font-size:16px;font-weight:400;width:100%;min-width:0}.d5-field textarea{resize:vertical;min-height:120px}.d5-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.d5-counter{text-align:right;margin:0}.d5-field-error{color:#BD0239!important}.d5-field [aria-invalid=true]{border-color:#BD0239}.d5-text-button{color:#3C5C2D;text-decoration:underline;text-underline-offset:3px;min-height:44px;text-align:left;font-size:.85rem}.d5-category-create{padding:12px;border:1px solid #DAD8C5;border-radius:8px;display:grid;gap:10px}.d5-category-create>div{display:flex;flex-wrap:wrap;gap:8px}
+.d5-preview .d1-product-card{max-width:310px;margin:auto}.d5-preview .d1-product-photo{aspect-ratio:5/4}.d5-preview>p{margin:14px 0 0}.d5-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:24px;flex-wrap:wrap}.d5-actions .a3-button{min-height:46px}.d5-photo>p{margin:-6px 0 16px}.d5-photo img{object-fit:contain}.d5-page :focus-visible{outline:3px solid #3C5C2D;outline-offset:3px}.d5-page .brand-input{scroll-margin-bottom:130px}.d5-page .d5-field>div>p{font-size:.8rem}
+@media(max-width:1200px){.d5-page{padding:20px 24px}.d5-grid{grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:18px}.d5-pair{grid-template-columns:1fr;gap:0}}
+@media(max-width:1000px){.d5-page{padding:16px}.d5-grid{grid-template-columns:1fr;gap:16px}.d5-visual{order:-1}.d5-preview{display:none}.d5-card{padding:18px 16px}.d5-basic{gap:16px}.d5-pair{grid-template-columns:1fr}.d5-actions{flex-wrap:nowrap;gap:10px}.d5-actions>.a3-button{flex:1;min-width:0;padding:10px;font-size:.9rem}.d5-photo img{max-height:260px}.d5-required{margin-bottom:14px}.d5-page .a3-page-heading{margin-bottom:8px}}
+/* Match the product photo to the basic-information card without changing fields. */
+@media(min-width:1001px){
+ .d5-piece-page .d5-grid{align-items:stretch}
+ .d5-piece-page .d5-basic,.d5-piece-page .d5-visual{display:contents}
+ .d5-piece-page .d5-basic>section:first-child{grid-column:1;grid-row:1}
+ .d5-piece-page .d5-basic>section:nth-child(2){grid-column:1;grid-row:2}
+ .d5-piece-page .d5-basic>section:nth-child(3){grid-column:1;grid-row:3}
+ .d5-piece-page .d5-photo{grid-column:2;grid-row:1}
+ .d5-piece-page .d5-preview{grid-column:2;grid-row:2/4;align-self:start}
+}
