@@ -7,9 +7,6 @@
 - Firebase utilizado pelo código atual: `fibrarte-desenvolvimento`.
 - Catálogo publicado: https://fibrartecatalogo.web.app/.
 - Administração: https://fibrartecatalogo.web.app/admin.
-- Repositório original: https://github.com/krlos01ac-web/Fibrartecatalogo.
-
-O usuário informou ter concedido propriedade do Firebase à conta técnica e removido o acesso pessoal. As permissões IAM não foram auditadas por este documento. Confirmar o acesso da conta técnica ao Firestore, Authentication, Hosting e Usuários e permissões antes da entrega.
 
 ## Serviços independentes
 
