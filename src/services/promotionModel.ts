@@ -2,7 +2,7 @@ import type {Artisan,Product,StoreSettings} from '../types';
 import {productCents} from './catalogView';
 import {formatPrice} from './productValidation';
 import {publicInstitution} from './institutionalInfo';
-export const DEVELOPMENT_PUBLIC_ORIGIN='https://fibrarte-desenvolvimento.web.app';
+export const DEVELOPMENT_PUBLIC_ORIGIN='https://fibrartecatalogo.web.app';
 export type CatalogLayout = 'compact' | 'detailed';
 export const MAX_PROMOTION_PRODUCTS=200,PRODUCTS_PER_PAGE=6;
 export interface PromotionPiece {name:string;photoData:string;price:string;author?:string;category?:string;description?:string;material?:string;measurements?:string}
@@ -11,7 +11,7 @@ export function promotionUrl(origin:string,projectId:string,artisanId?:string):s
  if(projectId!=='fibrarte-desenvolvimento')throw Error('Ambiente não autorizado para gerar materiais.');
  const url=new URL(origin);
  const local=['localhost','127.0.0.1','[::1]'].includes(url.hostname)||/^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(url.hostname);
- if(url.username||url.password||!['http:','https:'].includes(url.protocol)||!local&&!['fibrarte-desenvolvimento.web.app','fibrarte-desenvolvimento.firebaseapp.com'].includes(url.hostname))throw Error('Endereço não autorizado para este ambiente.');
+ if(url.username||url.password||!['http:','https:'].includes(url.protocol)||!local&&!['fibrartecatalogo.web.app','fibrartecatalogo.firebaseapp.com','fibrarte-desenvolvimento.web.app','fibrarte-desenvolvimento.firebaseapp.com'].includes(url.hostname))throw Error('Endereço não autorizado para este ambiente.');
  if(artisanId!==undefined&&!/^[A-Za-z0-9_-]{1,128}$/.test(artisanId))throw Error('Selecione uma artesã cadastrada.');
  return DEVELOPMENT_PUBLIC_ORIGIN+(artisanId?'/artesas/'+encodeURIComponent(artisanId):'/');
 }

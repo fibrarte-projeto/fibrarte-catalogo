@@ -11,4 +11,4 @@ if (environment.VITE_FIREBASE_PROJECT_ID !== 'fibrarte-desenvolvimento'
 console.log('Configuração do Firebase de desenvolvimento verificada.');
 const checked = spawnSync(process.execPath, [fileURLToPath(new URL('../node_modules/typescript/bin/tsc', import.meta.url))], {stdio:'inherit'});
 if (checked.status !== 0) process.exit(checked.status || 1);
-await build({mode:'development'});
+await build({mode:'development',define:{'import.meta.env.VITE_PUBLIC_BASE_URL':JSON.stringify('https://fibrartecatalogo.web.app')}});

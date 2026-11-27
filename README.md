@@ -4,7 +4,9 @@ Catálogo digital desenvolvido para a **Fibrarte**, valorizando o artesanato em 
 
 **Repositório atual:** [fibrarte-projeto/fibrarte-catalogo](https://github.com/fibrarte-projeto/fibrarte-catalogo).
 
-**Versão anterior publicada:** [fibrarte-catalogo.vercel.app](https://fibrarte-catalogo.vercel.app). Esse endereço pertence à publicação original e não representa necessariamente o código deste repositório. A republicação da versão atual ainda está pendente no momento da elaboração deste README.
+**Catálogo atualizado:** [fibrartecatalogo.web.app](https://fibrartecatalogo.web.app/). **Administração:** [fibrartecatalogo.web.app/admin](https://fibrartecatalogo.web.app/admin). Publicado em 27/11/2026 no projeto Firebase `fibrarte-desenvolvimento`; o endereço anterior `fibrarte-desenvolvimento.web.app` também recebe a mesma versão para preservar links existentes.
+
+**Versão anterior na Vercel:** [fibrarte-catalogo.vercel.app](https://fibrarte-catalogo.vercel.app). Esse endereço pertence à publicação original e não foi atualizado por esta entrega.
 
 ## ✨ Principais funcionalidades
 

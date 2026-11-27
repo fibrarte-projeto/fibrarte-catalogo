@@ -41,7 +41,7 @@ test('Exportações antigas reutilizam o cartão de Configurações e não dupli
 });
 
 test('Preparação HTTPS: configuração de hospedagem isolada e atualização direta de rotas',()=>{
- const fs=require('node:fs');const config=JSON.parse(fs.readFileSync('firebase.hosting.development.json','utf8'));assert.equal(config.hosting.site,'fibrarte-desenvolvimento');assert.equal(config.hosting.public,'dist');assert.ok(config.hosting.rewrites.some(rule=>rule.source==='**'&&rule.destination==='/index.html'));assert.equal(config.firestore,undefined);
+ const fs=require('node:fs');const config=JSON.parse(fs.readFileSync('firebase.hosting.development.json','utf8'));assert.deepEqual(config.hosting.map(site=>site.site).sort(),['fibrarte-desenvolvimento','fibrartecatalogo']);for(const site of config.hosting){assert.equal(site.public,'dist');assert.ok(site.rewrites.some(rule=>rule.source==='**'&&rule.destination==='/index.html'));}assert.equal(config.firestore,undefined);
 });
 test('Preparação HTTPS: build recusa projeto diferente antes de compilar ou publicar',()=>{
  const {spawnSync}=require('node:child_process');const result=spawnSync(process.execPath,['scripts/build-development.mjs'],{env:{...process.env,VITE_FIREBASE_PROJECT_ID:'demo-not-allowed'},encoding:'utf8'});assert.notEqual(result.status,0);assert.match(result.stderr,/Build interrompido/);
